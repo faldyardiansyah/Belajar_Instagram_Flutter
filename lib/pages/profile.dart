@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:instagram/widgets/profile_picture.dart';
 import 'package:instagram/widgets/info_item.dart';
+import 'package:instagram/widgets/tab_items.dart';
+import 'package:instagram/widgets/story_items.dart';
 
 class ProfilePage extends StatelessWidget {
   const ProfilePage({super.key});
@@ -8,6 +10,7 @@ class ProfilePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Colors.white,
       appBar: AppBar(
         backgroundColor: Colors.white,
         centerTitle: false,
@@ -54,7 +57,7 @@ class ProfilePage extends StatelessWidget {
               ],
             ),
           ),
-          SizedBox(height: 20),
+          SizedBox(height: 10),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
             child: Text(
@@ -86,10 +89,10 @@ class ProfilePage extends StatelessWidget {
           SizedBox(height: 5),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 15),
-            child: ElevatedButton(
+            child: OutlinedButton(
               onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.grey[300],
+              style: OutlinedButton.styleFrom(
+                side: BorderSide(color: Colors.grey[300]!),
               ),
               child: const Text(
                 "Edit Profile",
@@ -97,8 +100,60 @@ class ProfilePage extends StatelessWidget {
               ),
             ),
           ),
+          SizedBox(height: 5),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 5),
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
+                  StoryItem("Nova ❤️ Faldy"),
+                  StoryItem("Ngoding"),
+                  StoryItem("Nebula"),
+                  StoryItem("Dhava"),
+                  StoryItem("Nova ❤️ Faldy"),
+                  StoryItem("Ngoding"),
+                ],
+              ),
+            ),
+          ),
+          SizedBox(height: 15),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              TabItem(true, Icons.grid_on_outlined),
+              TabItem(false, Icons.person_pin_outlined),
+              TabItem(false, Icons.bookmark_border_outlined),
+            ],
+          ),
+          GridView.builder(
+            shrinkWrap: true,
+            physics: NeverScrollableScrollPhysics(),
+            itemCount: 15,
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              mainAxisSpacing: 4,
+              crossAxisSpacing: 4,
+            ),
+            itemBuilder: (context, index) => Image.network(
+              "https://i.pinimg.com/474x/11/bc/16/11bc16ddf9be60aec58989dea1317d94.jpg",
+              fit: BoxFit.cover,
+            ),
+          ),
         ],
       ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: 4,
+        selectedItemColor: Colors.black,
+        unselectedItemColor: Colors.grey,
+        showSelectedLabels: false,
+        items: [
+        BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+        BottomNavigationBarItem(icon: Icon(Icons.video_library_outlined), label: "Reels"),
+        BottomNavigationBarItem(icon: Icon(Icons.send_outlined), label: "Kirim"),
+        BottomNavigationBarItem(icon: Icon(Icons.search_sharp), label: "Search"),
+        BottomNavigationBarItem(icon: Icon(Icons.person_pin), label: "Profile"),
+      ]),
     );
   }
 }
